@@ -91,7 +91,7 @@ logger:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption:
 
 api:
   encryption:
@@ -225,7 +225,7 @@ light:
     id: status_rgb
     name: Status LED
     chipset: WS2812
-    rgb_order: GRB
+    channel_colors: GRB
     pin: ${status_led_pin}
     num_leds: 1
     default_transition_length: 0s

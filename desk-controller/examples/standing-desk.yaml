@@ -2,7 +2,7 @@
 #
 # Drop this file (renamed to suit) into your ESPHome dashboard's config
 # folder. Update the substitutions for your specific desk and ESP board,
-# point your `secrets.yaml` at the right WiFi/API/OTA values, then flash.
+# point your `secrets.yaml` at the right WiFi/API values, then flash.
 
 substitutions:
   # --- Device identity ---
@@ -33,10 +33,6 @@ packages:
 api:
   encryption:
     key: !secret api_key
-
-ota:
-  - platform: esphome
-    password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid

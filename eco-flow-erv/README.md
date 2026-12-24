@@ -34,7 +34,7 @@ The deployed `lev-haos` dashboard entry is **eco-flo-bedroom.yaml**.
 Choose **Logs → On the network** to view DEBUG logs; no Install/flash is needed.
 Its thin wrapper is maintained in
 [infra](https://github.com/alexlmiller/infra/blob/main/roles/esphome_devices/files/devices/eco-flo-bedroom.yaml).
-Standard Wi-Fi, API encryption, OTA and fallback-AP secrets are inherited.
+Standard Wi-Fi, API encryption and fallback-AP secrets are inherited.
 
 ## Hardware
 

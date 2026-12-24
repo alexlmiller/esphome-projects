@@ -65,7 +65,7 @@ logger:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption:
 
 api:
   encryption:
