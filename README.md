@@ -8,6 +8,14 @@ and override substitutions to suit your setup. Each subfolder is
 self-contained: a build README, the canonical YAML, and any helper assets
 (images, iOS Shortcuts, calibration data) that belong with that device.
 
+## Try it with an agent
+
+```text
+Read AGENTS.md in https://github.com/alexlmiller/esphome-projects first.
+Validate the smart-scale configuration with example secrets in a clean checkout.
+Show me where calibration is defined. Do not flash hardware or overwrite credentials.
+```
+
 ## Devices
 
 | Device | Hardware | Status | Link |
