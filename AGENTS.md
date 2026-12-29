@@ -1,14 +1,27 @@
-# ESPHome Projects - Agent Guidelines
+# ESPHome Projects
 
 ## Set up and run
 
-In a fresh Python virtual environment, run `python -m pip install -r requirements.txt`. In a clean checkout, copy `secrets.example.yaml` to `smart-scale/secrets.yaml` only if absent. Run `esphome config smart-scale/smart-scale.yaml` and check for a valid configuration. It exits without flashing. Never overwrite device secrets. See [scale hardware and calibration](smart-scale/README.md) before changing the package.
+In a fresh checkout with an active Python 3.14 virtual environment, use the example file only. Stop if a secrets file or symlink exists.
+
+```sh
+(
+  set -e
+  cd wyze-outdoor-plug
+  test ! -e secrets.yaml && test ! -L secrets.yaml || exit 1
+  python -m pip install -r ../requirements.txt
+  cp -n ../secrets.example.yaml secrets.yaml
+  esphome config wyze-outdoor-plug.yaml
+)
+```
+
+Expect `Configuration is valid!` and exit 0. Review the GPIO15 and GPIO5 strapping warnings. Check the [relay restore options and boot logic](wyze-outdoor-plug/wyze-outdoor-plug.yaml). Stop without connecting or flashing hardware.
 
 ## Packages
 
-Keep logic and assets in `<package>/` beside `<package>.yaml`. Expose tunables in top-level `substitutions:`. Document hardware, wiring, overrides and calibration in the package README.
+Keep calculations metric and use `!secret` for credentials. Keep logic and assets in `<package>/` beside `<package>.yaml`. Expose tunables in top-level `substitutions:`. Document hardware, wiring, overrides and calibration in the package README.
 
-For adapted firmware, document the baseline and local patches there. On a watcher issue, diff upstream against `reviewedRef` in [upstreams.json](upstreams.json), port applicable changes, preserve local patches and update the reviewed ref.
+Renovate tracks Actions, the ESPHome pin and tagged external components. Pin adapted and branch-only sources to reviewed refs. For adapted firmware, document the baseline and local patches there. On a watcher issue, diff upstream against `reviewedRef` in [upstreams.json](upstreams.json), port applicable changes, preserve local patches and update the reviewed ref.
 
 Follow [CI](.github/workflows/validate.yml) for every device YAML. Supply placeholders only where no secrets file or symlink exists. Run `esphome config <package>/<package>.yaml` and also `esphome compile <package>/<package>.yaml` for lambdas, component, board or framework changes. Never commit secrets or `.esphome/`.
 
