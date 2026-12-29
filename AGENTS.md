@@ -1,5 +1,11 @@
 # ESPHome Projects - Agent Guidelines
 
+## Set up and run
+
+In a fresh Python virtual environment, run `python -m pip install -r requirements.txt`. In a clean checkout, copy `secrets.example.yaml` to `smart-scale/secrets.yaml` only if absent. Run `esphome config smart-scale/smart-scale.yaml` and check for a valid configuration. It exits without flashing. Never overwrite device secrets. See [scale hardware and calibration](smart-scale/README.md) before changing the package.
+
+## Development
+
 Canonical repo-local instructions for agents working in this repository.
 
 This repository owns reusable ESPHome packages. The `infra` repository owns
@@ -70,7 +76,7 @@ infra, pinned to upstream tags/refs, and annotated with `# renovate:` there.
 Use the same validation shape as CI:
 
 ```bash
-for dir in */; do cp secrets.example.yaml "${dir}secrets.yaml"; done
+for dir in */; do [ -e "${dir}secrets.yaml" ] || [ -L "${dir}secrets.yaml" ] || cp secrets.example.yaml "${dir}secrets.yaml"; done
 find . -mindepth 2 -maxdepth 2 -type f -name '*.yaml' ! -name 'secrets*.yaml' -print
 esphome config <package>/<package>.yaml
 ```
