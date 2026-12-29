@@ -19,6 +19,8 @@ Expect `Configuration is valid!` and exit 0. Review the GPIO15 and GPIO5 strappi
 
 ## Packages
 
+See [product requirements](docs/PRD.md) and [design](docs/DESIGN.md).
+
 Keep calculations metric and use `!secret` for credentials. Keep logic and assets in `<package>/` beside `<package>.yaml`. Expose tunables in top-level `substitutions:`. Document hardware, wiring, overrides and calibration in the package README.
 
 Renovate tracks Actions, the ESPHome pin and tagged external components. Pin adapted and branch-only sources to reviewed refs. For adapted firmware, document the baseline and local patches there. On a watcher issue, diff upstream against `reviewedRef` in [upstreams.json](upstreams.json), port applicable changes, preserve local patches and update the reviewed ref.
